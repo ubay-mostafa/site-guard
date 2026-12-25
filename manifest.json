@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Site Guard",
+  "version": "0.1.0",
+  "description": "Passive security checks for web apps mapped to OWASP Top 10 categories.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Scan this page",
+    "default_popup": "popup/popup.html"
+  }
+}
