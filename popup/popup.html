@@ -4,15 +4,165 @@
     <meta charset="utf-8" />
     <title>Site Guard</title>
     <style>
-      body { width: 320px; margin: 0; padding: 12px; font-family: system-ui, sans-serif; }
-      button { width: 100%; padding: 8px; cursor: pointer; }
-      pre { margin-top: 10px; font-size: 12px; white-space: pre-wrap; }
+      body {
+        width: 420px;
+        max-height: 540px;
+        overflow-y: auto;
+        margin: 0;
+        padding: 12px;
+        font-family: system-ui, sans-serif;
+        color: #1f2328;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .subtitle {
+        font-size: 11px;
+        color: #57606a;
+      }
+      button {
+        padding: 8px 10px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 12px;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        background: #f6f8fa;
+        color: #1f2328;
+      }
+      button:hover {
+        background: #eaeef2;
+      }
+      #scan-btn {
+        width: 100%;
+        background: #0f172a;
+        color: #ffffff;
+        border-color: #0f172a;
+      }
+      #scan-btn:hover {
+        background: #1e293b;
+      }
+      #status {
+        margin: 8px 0 6px;
+        font-size: 12px;
+        color: #57606a;
+        overflow-wrap: anywhere;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .counts {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .actions button {
+        flex: 1;
+      }
+      .export-opt {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: #57606a;
+        margin-bottom: 8px;
+      }
+      #export-msg {
+        font-size: 11px;
+        color: #1a7f37;
+        margin-bottom: 8px;
+        min-height: 14px;
+      }
+      .card {
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+      }
+      .badge {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .pass { background: #dafbe1; color: #1a7f37; }
+      .info { background: #ddf4ff; color: #0969da; }
+      .warn { background: #fff8c5; color: #9a6700; }
+      .fail, .error { background: #ffebe9; color: #cf222e; }
+      .owasp {
+        font-size: 11px;
+        color: #57606a;
+        margin: 2px 0 4px;
+      }
+      .summary {
+        font-size: 12px;
+        margin: 0;
+      }
+      .details {
+        margin: 4px 0 0;
+        padding-left: 16px;
+        font-size: 11px;
+        color: #424a53;
+        overflow-wrap: anywhere;
+      }
+      .fix {
+        margin: 6px 0 0;
+        padding-top: 5px;
+        border-top: 1px dashed #d0d7de;
+        font-size: 11px;
+        color: #24292f;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        margin-top: 8px;
+        font-size: 10px;
+        color: #6e7781;
+        text-align: center;
+      }
     </style>
   </head>
   <body>
-    <h3 style="margin: 0 0 8px;">Site Guard</h3>
+    <header>
+      <h3>Site Guard</h3>
+      <span class="subtitle">Passive · Local</span>
+    </header>
     <button id="scan-btn">Scan current page</button>
-    <pre id="output">Ready.</pre>
+    <div id="status">Ready.</div>
+    <div id="counts" class="counts hidden"></div>
+    <div id="export-controls" class="hidden">
+      <div class="actions">
+        <button id="copy-prompt-btn">Copy Fix Prompt</button>
+        <button id="download-md-btn">Download .md</button>
+      </div>
+      <label class="export-opt">
+        <input type="checkbox" id="include-info" />
+        Include INFO items in Copy / Download
+      </label>
+      <div id="export-msg"></div>
+    </div>
+    <div id="results"></div>
+    <footer>Passive client-side checks only. Does not test server-side logic or auth.</footer>
     <script src="popup.js"></script>
   </body>
 </html>

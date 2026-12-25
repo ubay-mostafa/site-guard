@@ -1,11 +1,21 @@
 {
   "manifest_version": 3,
   "name": "Site Guard",
-  "version": "0.1.0",
-  "description": "Passive security checks for web apps mapped to OWASP Top 10 categories.",
+  "version": "0.3.0",
+  "description": "Passive security checks for web apps mapped to OWASP Top 10:2025 categories.",
   "permissions": ["activeTab", "scripting"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "action": {
     "default_title": "Scan this page",
-    "default_popup": "popup/popup.html"
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
   }
 }
